@@ -1,0 +1,557 @@
+/* Apple ürün sayfası estetiği — bol beyaz alan, büyük başlıklar, gri bantlar */
+
+:root {
+  color-scheme: light;
+  --akademi-bg-page: #ffffff;
+  --akademi-bg-band: #f5f5f7;
+  --akademi-bg-elevated: #ffffff;
+  --akademi-text-primary: #1d1d1f;
+  --akademi-text-secondary: #6e6e73;
+  --akademi-text-tertiary: #86868b;
+  --akademi-accent: #0071e3;
+  --akademi-accent-hover: #0077ed;
+  --akademi-border: rgba(0, 0, 0, 0.06);
+  --akademi-nav-bg: rgba(251, 251, 253, 0.72);
+  --akademi-shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --akademi-shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --akademi-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --akademi-radius-lg: 28px;
+  --akademi-radius-md: 980px;
+  --akademi-transition: 0.32s cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* GitHub tarzı alt tema anahtarı (açık sayfa) */
+  --akademi-gh-track: #d0d7de;
+  --akademi-gh-track-checked: #2da44e;
+  --akademi-gh-thumb: #ffffff;
+  --akademi-gh-border: rgba(31, 35, 40, 0.15);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --akademi-bg-page: #000000;
+  --akademi-bg-band: #1d1d1f;
+  --akademi-bg-elevated: #161617;
+  --akademi-text-primary: #f5f5f7;
+  --akademi-text-secondary: #a1a1a6;
+  --akademi-text-tertiary: #86868b;
+  --akademi-accent: #2997ff;
+  --akademi-accent-hover: #5ac8fa;
+  --akademi-border: rgba(255, 255, 255, 0.08);
+  --akademi-nav-bg: rgba(22, 22, 23, 0.72);
+  --akademi-shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --akademi-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --akademi-gh-track: #30363d;
+  --akademi-gh-track-checked: #238636;
+  --akademi-gh-thumb: #f6f8fa;
+  --akademi-gh-border: rgba(240, 246, 252, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--akademi-font);
+  font-size: 1.0625rem;
+  line-height: 1.5882;
+  letter-spacing: -0.011em;
+  color: var(--akademi-text-primary);
+  background-color: var(--akademi-bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ——— Üst şerit (cam efekti) ——— */
+.site-header {
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--akademi-nav-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--akademi-border);
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+}
+
+.navbar-brand {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: -0.01em;
+  color: var(--akademi-text-primary);
+  text-decoration: none;
+  transition: opacity var(--akademi-transition);
+}
+
+.navbar-brand:hover {
+  opacity: 0.65;
+}
+
+.navbar-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem 1.25rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: none;
+}
+
+.navbar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--akademi-radius-md);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--akademi-text-secondary);
+  text-decoration: none;
+  transition:
+    color var(--akademi-transition),
+    background-color var(--akademi-transition),
+    transform var(--akademi-transition);
+}
+
+.navbar-nav a:hover {
+  color: var(--akademi-text-primary);
+  background-color: var(--akademi-border);
+}
+
+.navbar-nav a:active {
+  transform: scale(0.97);
+}
+
+.nav-icon {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* ——— Ana içerik ——— */
+.site-main {
+  flex: 1;
+  width: 100%;
+  padding: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Kahraman başlık */
+.h-büyük {
+  margin: 0;
+  padding: clamp(3.5rem, 12vw, 7rem) 0 clamp(2.5rem, 8vw, 4.5rem);
+  font-size: clamp(2.75rem, 9vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-align: center;
+  color: var(--akademi-text-primary);
+}
+
+/* Tam genişlik gri bant: hakkımda */
+#hakkimda {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: clamp(3.5rem, 10vw, 7rem) max(1.5rem, calc((100vw - 1060px) / 2));
+  background: var(--akademi-bg-band);
+  border-top: 1px solid var(--akademi-border);
+  border-bottom: 1px solid var(--akademi-border);
+}
+
+#hakkimda > * {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#hakkimda p {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  line-height: 1.5882;
+  color: var(--akademi-text-secondary);
+}
+
+#hakkimda p:last-of-type {
+  margin-bottom: 0;
+}
+
+.about-photo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  margin: 0 auto 3.5rem;
+  /* Yatay padding yok: içerik, alttaki paragraflarla aynı sütun sol kenarında başlar */
+  padding: clamp(2rem, 5vw, 3rem) 0;
+  max-width: 100%;
+  background: var(--akademi-bg-elevated);
+  border-radius: var(--akademi-radius-lg);
+  border: 1px solid var(--akademi-border);
+  box-shadow: var(--akademi-shadow-soft);
+}
+
+.about-photo img {
+  width: clamp(140px, 28vw, 200px);
+  height: clamp(140px, 28vw, 200px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--akademi-bg-band);
+  box-shadow: var(--akademi-shadow-soft);
+  transition:
+    transform var(--akademi-transition),
+    box-shadow var(--akademi-transition);
+}
+
+.about-photo img:hover {
+  transform: scale(1.03);
+  box-shadow: var(--akademi-shadow-hover);
+}
+
+.about-photo-text {
+  flex: 1 1 220px;
+  margin: 0;
+  min-width: 0;
+  max-width: 28rem;
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--akademi-text-primary);
+  text-align: left;
+}
+
+@media (max-width: 639px) {
+  .about-photo {
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 640px) {
+  .about-photo {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Bölüm başlıkları */
+.container h2,
+#hakkimda h2 {
+  margin: clamp(3rem, 8vw, 5rem) 0 1.25rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--akademi-text-primary);
+}
+
+#hakkimda h2 {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* Bilgi tablosu — minimal kart */
+.info-table {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--akademi-border);
+  background: var(--akademi-bg-elevated);
+  box-shadow: var(--akademi-shadow-soft);
+}
+
+.info-table th,
+.info-table td {
+  padding: 1.125rem 1.5rem;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+
+.info-table thead th {
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--akademi-text-tertiary);
+  background: var(--akademi-bg-band);
+  border-bottom: 1px solid var(--akademi-border);
+}
+
+.info-table tbody td {
+  color: var(--akademi-text-primary);
+  border-bottom: 1px solid var(--akademi-border);
+}
+
+.info-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Sosyal — ikinci gri bant hissi + büyük başlık */
+#sosyal {
+  padding: clamp(3.5rem, 10vw, 7rem) 0 clamp(4rem, 12vw, 8rem);
+  text-align: center;
+}
+
+#sosyal h2 {
+  margin: 0 0 2rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-links li {
+  margin: 0;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--akademi-radius-md);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--akademi-text-primary);
+  text-decoration: none;
+  background: var(--akademi-bg-band);
+  border: 1px solid var(--akademi-border);
+  transition:
+    background-color var(--akademi-transition),
+    color var(--akademi-transition),
+    transform var(--akademi-transition),
+    box-shadow var(--akademi-transition);
+}
+
+.social-links a:hover {
+  background: var(--akademi-accent);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(0, 113, 227, 0.35);
+  transform: translateY(-2px);
+}
+
+html[data-theme="dark"] .social-links a:hover {
+  box-shadow: 0 6px 24px rgba(41, 151, 255, 0.35);
+}
+
+.social-links a:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Footer */
+.site-footer {
+  flex-shrink: 0;
+  padding: 2.25rem 1.5rem 2.75rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--akademi-text-tertiary);
+  background: var(--akademi-bg-band);
+  border-top: 1px solid var(--akademi-border);
+}
+
+.site-footer-inner {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.footer-theme-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0.875rem 1.125rem;
+  text-align: left;
+  font-size: 0.8125rem;
+  color: var(--akademi-text-primary);
+  background: var(--akademi-bg-elevated);
+  border: 1px solid var(--akademi-border);
+  border-radius: 12px;
+  box-shadow: var(--akademi-shadow-soft);
+  cursor: pointer;
+  transition:
+    border-color var(--akademi-transition),
+    box-shadow var(--akademi-transition),
+    transform var(--akademi-transition);
+}
+
+.footer-theme-control:hover {
+  border-color: var(--akademi-gh-border);
+  box-shadow: var(--akademi-shadow-hover);
+}
+
+.footer-theme-control:active {
+  transform: scale(0.99);
+}
+
+.footer-theme-label {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+/* GitHub benzeri kompakt switch */
+.gh-toggle {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 48px;
+  height: 28px;
+}
+
+.gh-toggle-input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gh-toggle-track {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--akademi-gh-track);
+  border: 1px solid var(--akademi-gh-border);
+  box-sizing: border-box;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gh-toggle-thumb {
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--akademi-gh-thumb);
+  box-shadow: 0 1px 2px rgba(31, 35, 40, 0.25);
+  transform: translateY(-50%);
+  transition: transform 0.2s ease;
+}
+
+.gh-toggle-input:checked + .gh-toggle-track {
+  background: var(--akademi-gh-track-checked);
+  border-color: transparent;
+}
+
+.gh-toggle-input:checked + .gh-toggle-track .gh-toggle-thumb {
+  transform: translate(20px, -50%);
+}
+
+.gh-toggle-input:focus-visible + .gh-toggle-track {
+  outline: 2px solid var(--akademi-accent);
+  outline-offset: 3px;
+}
+
+.site-footer-copy {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Mobil navbar */
+@media (max-width: 640px) {
+  .navbar-brand {
+    width: 100%;
+    text-align: center;
+  }
+
+  .navbar-end {
+    width: 100%;
+    margin-left: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navbar-nav {
+    justify-content: center;
+    gap: 0.25rem;
+    width: 100%;
+  }
+
+  .navbar-nav a {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 3rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.7rem;
+  }
+
+  .navbar-nav .nav-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .h-büyük {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+}
